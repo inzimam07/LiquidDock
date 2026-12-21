@@ -1,0 +1,104 @@
+<Window x:Class="LiquidDock.Views.DockWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:LiquidDock.Views"
+        Title="LiquidDock"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight"
+        AllowDrop="True"
+        DragOver="OnDragOver"
+        Drop="OnDrop"
+        MouseMove="OnDockMouseMove"
+        MouseLeave="OnDockMouseLeave">
+    <!-- Outer margin reserves headroom so the single popped icon can grow upward
+         and the soft shadow has room, without resizing (and jittering)
+         the window. The visible pill itself is slim (~60 logical px). -->
+    <Grid Margin="14,46,14,10">
+        <!-- Fake soft shadow: layered translucent rounded borders
+             (alphas kept low in v0.4.1 so the shadow does not grey
+             the clear pill body where the layers overlap it).
+             A real DropShadowEffect on a transparent WPF window can
+             render its whole rectangular bounds as a harsh dark box
+             (user screenshot, v0.3.0), so no Effect is used anywhere. -->
+        <Border CornerRadius="34" Margin="-7,-3,-7,-11" Background="#060A0E14" IsHitTestVisible="False" />
+        <Border CornerRadius="31" Margin="-4,-1,-4,-8" Background="#0B0A0E14" IsHitTestVisible="False" />
+        <Border CornerRadius="29" Margin="-2,1,-2,-5" Background="#120A0E14" IsHitTestVisible="False" />
+        <local:LiquidGlassPanel x:Name="Panel" CornerRadius="27" Padding="8,6">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="LauncherButton"
+                            Style="{StaticResource GlassButton}"
+                            Padding="8,8"
+                            VerticalAlignment="Center"
+                            Click="OnLauncherClick">
+                        <!-- Glyph + contrasting halo copy (clear glass:
+                             glyph must read over any wallpaper). The
+                             container carries the pop transform so both
+                             layers move together. -->
+                        <Grid x:Name="LauncherGlyph" Width="20" Height="20">
+                            <UniformGrid Rows="2" Columns="2" Opacity="0.85"
+                                         RenderTransformOrigin="0.5,0.5">
+                                <UniformGrid.RenderTransform>
+                                    <TranslateTransform X="0.8" Y="0.8" />
+                                </UniformGrid.RenderTransform>
+                                <Border CornerRadius="3" Margin="1.6" Background="{Binding Foreground, ElementName=ClockHalo}" />
+                                <Border CornerRadius="3" Margin="1.6" Background="{Binding Foreground, ElementName=ClockHalo}" />
+                                <Border CornerRadius="3" Margin="1.6" Background="{Binding Foreground, ElementName=ClockHalo}" />
+                                <Border CornerRadius="3" Margin="1.6" Background="{Binding Foreground, ElementName=ClockHalo}" />
+                            </UniformGrid>
+                            <UniformGrid Rows="2" Columns="2" Opacity="0.95">
+                                <Border CornerRadius="3" Margin="1.6" Background="{Binding Foreground, ElementName=ClockText}" />
+                                <Border CornerRadius="3" Margin="1.6" Background="{Binding Foreground, ElementName=ClockText}" />
+                                <Border CornerRadius="3" Margin="1.6" Background="{Binding Foreground, ElementName=ClockText}" />
+                                <Border CornerRadius="3" Margin="1.6" Background="{Binding Foreground, ElementName=ClockText}" />
+                            </UniformGrid>
+                        </Grid>
+                    </Button>
+
+                    <Border x:Name="Separator1" Width="1" Margin="6,8" CornerRadius="0.5" />
+
+                    <StackPanel x:Name="PinsPanel" Orientation="Horizontal"
+                                VerticalAlignment="Center" />
+
+                    <Border x:Name="SeparatorRunning" Width="1" Margin="6,8"
+                            CornerRadius="0.5" Visibility="Collapsed" />
+
+                    <StackPanel x:Name="RunningPanel" Orientation="Horizontal"
+                                VerticalAlignment="Center" />
+
+                    <Border x:Name="Separator2" Width="1" Margin="6,8" CornerRadius="0.5" />
+
+                    <!-- Clock + halo copies: clear pill, so contrast
+                         comes from the halo, not from fill. -->
+                    <Grid VerticalAlignment="Center" Margin="4,0,5,0">
+                        <TextBlock x:Name="ClockHalo"
+                                   FontFamily="Segoe UI Variable Display, Segoe UI"
+                                   FontSize="13.5" FontWeight="SemiBold"
+                                   IsHitTestVisible="False">
+                            <TextBlock.RenderTransform>
+                                <TranslateTransform X="0.8" Y="0.8" />
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                        <TextBlock x:Name="ClockHalo2"
+                                   FontFamily="Segoe UI Variable Display, Segoe UI"
+                                   FontSize="13.5" FontWeight="SemiBold"
+                                   IsHitTestVisible="False">
+                            <TextBlock.RenderTransform>
+                                <TranslateTransform X="-0.8" Y="-0.8" />
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                        <TextBlock x:Name="ClockText"
+                                   FontFamily="Segoe UI Variable Display, Segoe UI"
+                                   FontSize="13.5"
+                                   FontWeight="SemiBold" />
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </local:LiquidGlassPanel>
+    </Grid>
+</Window>

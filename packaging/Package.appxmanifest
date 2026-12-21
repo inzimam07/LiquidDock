@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  LiquidDock MSIX manifest (Microsoft Store / Desktop Bridge).
+
+  BEFORE SUBMISSION, replace the three Partner Center identity values
+  (Partner Center -> your app -> Product management -> Product identity):
+    Identity/@Name            = Package/Identity/Name
+    Identity/@Publisher       = Package/Identity/Publisher  (CN=...)
+    Properties/PublisherDisplayName
+  The placeholders below let the package build/test locally; the Store
+  rejects uploads whose identity does not match the reserved name.
+  Microsoft re-signs the package after certification, so no code-signing
+  certificate is needed for the Store upload (.msixupload).
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  IgnorableNamespaces="uap rescap desktop">
+
+  <!-- TODO(Partner Center): replace Name + Publisher with reserved values -->
+  <Identity
+    Name="PLACEHOLDER.LiquidDock"
+    Publisher="CN=PLACEHOLDER-PUBLISHER-ID"
+    Version="0.5.0.0"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>LiquidDock</DisplayName>
+    <!-- TODO(Partner Center): replace with your publisher display name -->
+    <PublisherDisplayName>PLACEHOLDER PUBLISHER</PublisherDisplayName>
+    <Logo>Assets\Store\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <!-- Min 10.0.19041 (Windows 10 2004): WDA_EXCLUDEFROMCAPTURE backdrop
+         exclusion + StartupTask API. MaxVersionTested: Windows 11. -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Applications>
+    <Application Id="LiquidDock"
+      Executable="LiquidDock.exe"
+      EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="LiquidDock"
+        Description="A Liquid Glass dock and launcher overlay for Windows"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Store\Square150x150Logo.png"
+        Square44x44Logo="Assets\Store\Square44x44Logo.png">
+        <uap:DefaultTile
+          Wide310x150Logo="Assets\Store\Wide310x150Logo.png"
+          Square71x71Logo="Assets\Store\Square71x71Logo.png"
+          Square310x310Logo="Assets\Store\Square310x310Logo.png" />
+      </uap:VisualElements>
+
+      <Extensions>
+        <!-- Optional "Start with Windows": declared disabled; only enabled
+             when the user turns it on in Settings (StartupTask API in
+             Services/StartupService.cs). User can also control it in
+             Windows Settings -> Apps -> Startup. -->
+        <desktop:Extension Category="windows.startupTask"
+          Executable="LiquidDock.exe"
+          EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="LiquidDockStartup"
+            Enabled="false"
+            DisplayName="LiquidDock" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <!-- runFullTrust justification (certification notes): LiquidDock is a
+         WPF desktop overlay dock. It needs full-trust Win32 access to draw
+         its own always-on-top window, enumerate/focus the user's windows
+         (documented EnumWindows/SetForegroundWindow), read Start Menu
+         shortcuts and shell icons, show a tray icon, and capture the
+         pill-sized screen region behind itself for the glass backdrop
+         effect. It requests NO other capabilities: no network, camera,
+         microphone, location, contacts, or file-system access beyond its
+         own settings. It never requests elevation (asInvoker). -->
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

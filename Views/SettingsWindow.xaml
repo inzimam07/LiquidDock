@@ -1,0 +1,141 @@
+<Window x:Class="LiquidDock.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:LiquidDock.Views"
+        Title="LiquidDock Settings"
+        Width="424"
+        Height="700"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        MouseLeftButtonDown="OnDragMove">
+    <Window.Resources>
+        <SolidColorBrush x:Key="InkBrush" Color="#161D29" />
+        <SolidColorBrush x:Key="MutedInkBrush" Color="#8A161D29" />
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+            <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+            <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
+            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="Margin" Value="0,6" />
+        </Style>
+    </Window.Resources>
+    <Grid Margin="14">
+        <!-- Fake soft shadow: layered translucent rounded borders.
+             A real DropShadowEffect on a transparent WPF window can
+             render its whole rectangular bounds as a harsh dark box
+             (user screenshot, v0.3.0), so no Effect is used anywhere. -->
+        <Border CornerRadius="34" Margin="-7,-3,-7,-11" Background="#0A0A0E14" IsHitTestVisible="False" />
+        <Border CornerRadius="31" Margin="-4,-1,-4,-8" Background="#120A0E14" IsHitTestVisible="False" />
+        <Border CornerRadius="29" Margin="-2,1,-2,-5" Background="#1A0A0E14" IsHitTestVisible="False" />
+        <local:LiquidGlassPanel x:Name="Panel" CornerRadius="28" Padding="28,24">
+            <Grid>
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                <StackPanel>
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="LiquidDock" FontSize="22" FontWeight="SemiBold"
+                                       FontFamily="Segoe UI Variable Display, Segoe UI" />
+                            <TextBlock Text="Settings apply live and save automatically."
+                                       Foreground="{DynamicResource MutedInkBrush}" FontSize="12.5" Margin="0,2,0,18" />
+                        </StackPanel>
+                        <Button x:Name="CloseButton" Content="✕" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                Width="30" Height="30" FontSize="12"
+                                Foreground="{DynamicResource MutedInkBrush}"
+                                Style="{StaticResource GlassButton}" Click="OnCloseClick" />
+                    </Grid>
+
+                    <TextBlock Text="Icon size" FontSize="13.5" />
+                    <DockPanel Margin="0,5,0,14">
+                        <TextBlock x:Name="IconSizeValue" DockPanel.Dock="Right"
+                                   Width="44" TextAlignment="Right" FontSize="13" />
+                        <Slider x:Name="IconSizeSlider" Minimum="28" Maximum="64"
+                                TickFrequency="2" IsSnapToTickEnabled="True"
+                                ValueChanged="OnIconSizeChanged" />
+                    </DockPanel>
+
+                    <TextBlock Text="Distance from bottom (above taskbar)" FontSize="13.5" />
+                    <DockPanel Margin="0,5,0,14">
+                        <TextBlock x:Name="BottomMarginValue" DockPanel.Dock="Right"
+                                   Width="44" TextAlignment="Right" FontSize="13" />
+                        <Slider x:Name="BottomMarginSlider" Minimum="0" Maximum="80"
+                                TickFrequency="2" IsSnapToTickEnabled="True"
+                                ValueChanged="OnBottomMarginChanged" />
+                    </DockPanel>
+
+                    <CheckBox x:Name="MagnificationCheck" Content="Icon pop on hover (only the hovered icon)"
+                              Checked="OnMagnificationToggled" Unchecked="OnMagnificationToggled" />
+                    <TextBlock Text="Pop strength" FontSize="13.5" Margin="0,7,0,0" />
+                    <Slider x:Name="MagnificationSlider" Minimum="0.1" Maximum="1"
+                            Margin="0,5,0,14" ValueChanged="OnMagnificationStrengthChanged" />
+
+                    <TextBlock Text="Behaviour" FontSize="13.5" FontWeight="SemiBold" Margin="0,4,0,2" />
+                    <CheckBox x:Name="HideFullscreenCheck"
+                              Content="Hide in fullscreen apps, games and video"
+                              Checked="OnHideFullscreenToggled" Unchecked="OnHideFullscreenToggled" />
+                    <CheckBox x:Name="AutoHideMaximizedCheck"
+                              Content="Auto-hide over maximized apps (reveal at bottom edge)"
+                              Checked="OnAutoHideMaximizedToggled" Unchecked="OnAutoHideMaximizedToggled" />
+                    <CheckBox x:Name="ShowRunningCheck"
+                              Content="Show running apps in the dock"
+                              Checked="OnShowRunningToggled" Unchecked="OnShowRunningToggled" />
+                    <CheckBox x:Name="StartupCheck" Content="Start with Windows"
+                              Checked="OnStartupToggled" Unchecked="OnStartupToggled" />
+                    <CheckBox x:Name="BackdropCheck"
+                              Content="Liquid Glass backdrop blur + refraction"
+                              Checked="OnBackdropToggled" Unchecked="OnBackdropToggled" />
+                    <TextBlock Margin="22,0,0,4" Foreground="{DynamicResource MutedInkBrush}" FontSize="11.5"
+                               LineHeight="15" TextWrapping="Wrap"
+                               Text="Blurs and bends what is behind the dock, like Apple Liquid Glass. Processed on-device only, never saved. While on, the dock does not appear in screenshots or recordings — turn it off to screenshot the dock." />
+
+                    <TextBlock Text="Theme" FontSize="13.5" Margin="0,14,0,5" />
+                    <ComboBox x:Name="ThemeCombo" FontSize="13.5" Padding="8,5"
+                              SelectionChanged="OnThemeChanged">
+                        <ComboBoxItem Content="Auto (follow Windows)" />
+                        <ComboBoxItem Content="Clear liquid glass" />
+                        <ComboBoxItem Content="Glass Light" />
+                        <ComboBoxItem Content="Glass Dark" />
+                    </ComboBox>
+
+                    <Button x:Name="ResetButton" Content="Reset to defaults"
+                            Margin="0,22,0,0" Padding="16,9" FontSize="13.5"
+                            FontWeight="SemiBold"
+                            Foreground="{DynamicResource InkBrush}"
+                            HorizontalAlignment="Left"
+                            Click="OnResetClick">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="Pill" CornerRadius="12" BorderThickness="1"
+                                        BorderBrush="#B3FFFFFF" Background="#59FFFFFF"
+                                        Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Pill" Property="Background" Value="#80FFFFFF" />
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="Pill" Property="Background" Value="#40FFFFFF" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <TextBlock Margin="0,20,0,0" Foreground="{DynamicResource MutedInkBrush}" FontSize="11.5"
+                               LineHeight="16" TextWrapping="Wrap"
+                               Text="LiquidDock is an overlay: it does not modify Windows system files or settings, and never needs administrator rights. Exit it from the tray icon to return to stock Windows instantly." />
+                </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </local:LiquidGlassPanel>
+    </Grid>
+</Window>

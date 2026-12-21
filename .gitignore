@@ -1,0 +1,51 @@
+## .NET / Visual Studio
+bin/
+obj/
+out/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+*.trx
+coverage*.json
+coverage*.xml
+*.coverage
+
+## Build artifacts
+*.nupkg
+*.snupkg
+publish/
+AppPackages/
+BundleArtifacts/
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+
+## User-specific
+*.pfx
+*.publishsettings
+
+## OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+## Secrets / signing — never commit
+.env
+.env.*
+*.key
+*.pem
+*.snk
+*.pfx
+*.cer
+credentials*.json
+appsettings.Local.json
+*.local.json
+
+## Local tooling
+.idea/
+*.DotSettings.user
+artifacts/

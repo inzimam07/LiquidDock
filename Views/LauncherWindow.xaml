@@ -1,0 +1,70 @@
+<Window x:Class="LiquidDock.Views.LauncherWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:LiquidDock.Views"
+        Title="LiquidDock Launcher"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        Width="700"
+        Height="560"
+        KeyDown="OnKeyDown"
+        Deactivated="OnDeactivated">
+    <Window.Resources>
+        <Style x:Key="GlassSearchBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#26FFFFFF" />
+            <Setter Property="BorderBrush" Value="#66FFFFFF" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CaretBrush" Value="White" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="14">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="14">
+        <!-- Fake soft shadow: layered translucent rounded borders.
+             A real DropShadowEffect on a transparent WPF window can
+             render its whole rectangular bounds as a harsh dark box
+             (user screenshot, v0.3.0), so no Effect is used anywhere. -->
+        <Border CornerRadius="34" Margin="-7,-3,-7,-11" Background="#0A0A0E14" IsHitTestVisible="False" />
+        <Border CornerRadius="31" Margin="-4,-1,-4,-8" Background="#120A0E14" IsHitTestVisible="False" />
+        <Border CornerRadius="29" Margin="-2,1,-2,-5" Background="#1A0A0E14" IsHitTestVisible="False" />
+        <local:LiquidGlassPanel x:Name="Panel" CornerRadius="28" Padding="18">
+            <Grid>
+                <DockPanel>
+                    <TextBox x:Name="SearchBox"
+                             Style="{StaticResource GlassSearchBox}"
+                             DockPanel.Dock="Top"
+                             FontFamily="Segoe UI Variable Text, Segoe UI"
+                             FontSize="15"
+                             Padding="13,9"
+                             Margin="0,0,0,14"
+                             TextChanged="OnSearchTextChanged" />
+                    <TextBlock x:Name="StatusText"
+                               DockPanel.Dock="Bottom"
+                               Margin="3,10,0,0"
+                               FontSize="12"
+                               Opacity="0.85" />
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <WrapPanel x:Name="AppsPanel" />
+                    </ScrollViewer>
+                </DockPanel>
+            </Grid>
+        </local:LiquidGlassPanel>
+    </Grid>
+</Window>
